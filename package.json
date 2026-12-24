@@ -1,0 +1,13 @@
+{
+  "name": "daftar-check",
+  "version": "0.1.0",
+  "description": "Check journal entries in Arabic or English CSV files using exact integer arithmetic.",
+  "type": "module",
+  "exports": "./journal.mjs",
+  "bin": {"daftar-check": "./cli.mjs"},
+  "files": ["journal.mjs", "cli.mjs", "examples", "README.ar.md"],
+  "private": true,
+  "scripts": {"test": "node --test"},
+  "engines": {"node": ">=20"},
+  "license": "MIT"
+}

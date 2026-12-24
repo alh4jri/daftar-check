@@ -1,0 +1,16 @@
+node_modules/
+.env*
+*.pem
+*.key
+*.csv
+!examples/ar.csv
+!examples/offset.csv
+*.sqlite*
+*.db
+*.sql
+*.xlsx
+*.pdf
+*.log
+*.bak
+*.zip
+.DS_Store

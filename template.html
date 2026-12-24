@@ -1,0 +1,74 @@
+<!doctype html>
+<html dir="rtl" lang="ar"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>دفتر | فحص توازن القيود</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ed;color:#183c36;font:17px/1.65 Tahoma,Arial,sans-serif}main{max-width:920px;padding:2rem 1rem;margin:auto}header,.controls,aside{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #abc2ba;padding-bottom:12px;font-size:14px}header b{font:700 19px Georgia}h1{margin:22px 0 0;font-size:clamp(25px,5vw,38px)}p{margin:3px 0 15px}section{background:white;padding:20px;border-radius:14px;border:1px solid #d7dfda;margin:15px 0}button,select,.file{font:inherit;border:1px solid #ccdcd4;background:#f7faf7;color:#164338;border-radius:8px;padding:7px 13px;cursor:pointer;font-size:15px}button:hover,.file:hover{background:#e1efe6}button.main{background:#0a5848;color:white;padding-inline:30px}textarea{width:100%;margin:14px 0 4px;border:1px solid #d2dbd5;border-radius:8px;padding:12px;font:16px/1.6 Consolas,monospace;resize:vertical;white-space:pre;overflow:auto;background:#fcfbf8;color:#17332a}h2{font-size:20px;margin:0 0 6px}small{color:#526a61;font-size:14px}ul{list-style:none;padding:0;margin-bottom:0}li{border-top:1px solid #dedfd9;padding:10px 0;overflow-wrap:anywhere}bdi{font-family:monospace}.warn{color:#953c16}.ok{color:#096f50}.file{position:relative}.file input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.file:focus-within{outline:3px solid teal}summary{cursor:pointer}details{padding:8px 0}@media(max-width:500px){section{padding:12px}main{padding:14px}button,.file{padding:7px 9px}header{font-size:13px}}
+</style></head>
+<body><main><header><b dir="ltr">Daftar Check</b><span>يعمل محليًا دون رفع الملفات</span></header>
+<h1>هل كل قيد متوازن؟</h1>
+<p>في هذا المثال، مجموع المدين يساوي مجموع الدائن. افحص كل قيد لتشوف وين اختفى الفرق.</p>
+<section><div class="controls"><label class="file">فتح ملف CSV<input type="file" accept=".csv,text/csv"></label>
+<button id="bad">مثال بفارق فلس</button><button id="good">مثال عربي متوازن</button></div>
+<textarea id="csv" dir="ltr" aria-label="بيانات القيود" rows="6" spellcheck="false" autocomplete="off"></textarea>
+<aside><label>المنازل العشرية <select id="scale"><option>0</option><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label><button id="run" class="main">افحص القيود</button><button id="clear">مسح</button></aside>
+</section>
+<section role="status" aria-live="polite"><h2 id="title"></h2><small id="stats"></small><ul id="issues"></ul></section>
+<details><summary>تنسيق الملف وحدود الفحص</summary>
+<p>ملف UTF-8 بفواصل إنجليزية وبعملة واحدة، مع رقم فريد لكل قيد يتكرر في كل سطر من سطوره. الأعمدة الأربعة المطلوبة هي رقم القيد والحساب ومدين ودائن. يقبل أيضًا entry, account, debit, credit. اترك الجانب الآخر فارغًا أو اكتب صفرًا. استخدم النقطة أو الفاصل العشري العربي دون فواصل آلاف.</p>
+<p>تقبل الواجهة ملفات حتى ٢ ميغابايت وتعرض أول ١٠٠ ملاحظة. توازن القيد حسابيًا لا يثبت صحة الحسابات المختارة. كل تعديل يحتاج فحصًا جديدًا.</p></details>
+<small>البيانات التجريبية وهمية. لا تستخدم معلومات العملاء في بلاغات GitHub.</small>
+</main><script>
+'use strict';
+/*LIBRARY*/
+const samples = /*DATA*/;
+const byId = id => document.getElementById(id);
+const input = byId('csv'), scaleBox = byId('scale');
+const fileBox = document.querySelector('[type=file]');
+const labels = {missing_entry:'رقم القيد مفقود',missing_account:'الحساب مفقود',invalid_amount:'تنسيق المبلغ أو عدد المنازل غير صحيح',one_positive_side_required:'أدخل مبلغًا موجبًا في جانب واحد فقط'};
+function clearReport(t='اضغط على افحص القيود لعرض النتيجة') {
+  byId('title').className = '';
+  byId('title').textContent = t;
+  byId('stats').textContent = '';
+  byId('issues').replaceChildren();
+}
+function check() {
+  clearReport();
+  if (new Blob([input.value]).size > 2097152) return clearReport('حجم النص يتجاوز ٢ ميغابايت.');
+  try {
+    const r = checkJournal(input.value,Number(scaleBox.value));
+    byId('title').className = r.ok?'ok':'warn';
+    byId('title').textContent = r.ok?'كل القيود متوازنة حسابيًا':'توجد ملاحظات تحتاج مراجعة';
+    byId('stats').textContent = r.entries+' قيود • '+r.rows+' أسطر بيانات • '+r.issues.length+' ملاحظات'+(r.issues.length>100?' (تظهر أول ١٠٠ فقط)':'');
+    for (const i of r.issues.slice(0,100)) {
+      const li = document.createElement('li');
+      li.append('سطر '+i.line+' · ');
+      if (i.entry) { const tag=document.createElement('bdi');tag.textContent=i.entry;li.append(tag,' · '); }
+      li.append(i.code==='unbalanced'?(i.excess==='debit'?'زيادة المدين بمقدار ':'زيادة الدائن بمقدار ')+i.difference:labels[i.code]);
+      byId('issues').append(li);
+    }
+  } catch(e) {
+    clearReport('تعذّر قراءة القيود. راجع عناوين الأعمدة والفواصل.');
+    byId('stats').textContent=e.message;
+  }
+}
+let revision=0;
+function loadSample(n) { revision++; input.value=samples[n];scaleBox.value='3';check(); }
+byId('bad').onclick=()=>loadSample(0);
+byId('good').onclick=()=>loadSample(1);
+byId('run').onclick=check;
+byId('clear').onclick=()=>{revision++;input.value='';fileBox.value='';clearReport('تم مسح البيانات');};
+input.oninput=scaleBox.onchange=()=>{revision++;clearReport();};
+fileBox.onchange=async()=>{
+  const f=fileBox.files[0]; if(!f)return;
+  const version=++revision;
+  fileBox.value='';input.value='';clearReport('جارٍ فتح الملف');
+  if(f.size>2097152)return clearReport('الملف أكبر من ٢ ميغابايت.');
+  try {
+    const bytes=await f.arrayBuffer();if(version!==revision)return;
+    input.value=new TextDecoder('utf-8',{fatal:true}).decode(bytes);check();
+  }catch{if(version===revision)clearReport('تعذّرت قراءة الملف. استخدم UTF-8.');}
+};
+loadSample(0);
+</script></body></html>
