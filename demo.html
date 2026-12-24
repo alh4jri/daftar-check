@@ -1,28 +1,42 @@
 <!doctype html>
-<html dir="rtl" lang="ar"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>دفتر | فحص توازن القيود</title>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>Daftar Check · 0.2</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f5f4ed;color:#183c36;font:17px/1.65 Tahoma,Arial,sans-serif}main{max-width:920px;padding:2rem 1rem;margin:auto}header,.controls,aside{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #abc2ba;padding-bottom:12px;font-size:14px}header b{font:700 19px Georgia}h1{margin:22px 0 0;font-size:clamp(25px,5vw,38px)}p{margin:3px 0 15px}section{background:white;padding:20px;border-radius:14px;border:1px solid #d7dfda;margin:15px 0}button,select,.file{font:inherit;border:1px solid #ccdcd4;background:#f7faf7;color:#164338;border-radius:8px;padding:7px 13px;cursor:pointer;font-size:15px}button:hover,.file:hover{background:#e1efe6}button.main{background:#0a5848;color:white;padding-inline:30px}textarea{width:100%;margin:14px 0 4px;border:1px solid #d2dbd5;border-radius:8px;padding:12px;font:16px/1.6 Consolas,monospace;resize:vertical;white-space:pre;overflow:auto;background:#fcfbf8;color:#17332a}h2{font-size:20px;margin:0 0 6px}small{color:#526a61;font-size:14px}ul{list-style:none;padding:0;margin-bottom:0}li{border-top:1px solid #dedfd9;padding:10px 0;overflow-wrap:anywhere}bdi{font-family:monospace}.warn{color:#953c16}.ok{color:#096f50}.file{position:relative}.file input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.file:focus-within{outline:3px solid teal}summary{cursor:pointer}details{padding:8px 0}@media(max-width:500px){section{padding:12px}main{padding:14px}button,.file{padding:7px 9px}header{font-size:13px}}
-</style></head>
-<body><main><header><b dir="ltr">Daftar Check</b><span>يعمل محليًا دون رفع الملفات</span></header>
-<h1>هل كل قيد متوازن؟</h1>
-<p>في هذا المثال، مجموع المدين يساوي مجموع الدائن. افحص كل قيد لتشوف وين اختفى الفرق.</p>
-<section><div class="controls"><label class="file">فتح ملف CSV<input type="file" accept=".csv,text/csv"></label>
-<button id="bad">مثال بفارق فلس</button><button id="good">مثال عربي متوازن</button></div>
-<textarea id="csv" dir="ltr" aria-label="بيانات القيود" rows="6" spellcheck="false" autocomplete="off"></textarea>
-<aside><label>المنازل العشرية <select id="scale"><option>0</option><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label><button id="run" class="main">افحص القيود</button><button id="clear">مسح</button></aside>
-</section>
-<section role="status" aria-live="polite"><h2 id="title"></h2><small id="stats"></small><ul id="issues"></ul></section>
-<details><summary>تنسيق الملف وحدود الفحص</summary>
-<p>ملف UTF-8 بفواصل إنجليزية وبعملة واحدة، مع رقم فريد لكل قيد يتكرر في كل سطر من سطوره. الأعمدة الأربعة المطلوبة هي رقم القيد والحساب ومدين ودائن. يقبل أيضًا entry, account, debit, credit. اترك الجانب الآخر فارغًا أو اكتب صفرًا. استخدم النقطة أو الفاصل العشري العربي دون فواصل آلاف.</p>
-<p>تقبل الواجهة ملفات حتى ٢ ميغابايت وتعرض أول ١٠٠ ملاحظة. توازن القيد حسابيًا لا يثبت صحة الحسابات المختارة. كل تعديل يحتاج فحصًا جديدًا.</p></details>
-<small>البيانات التجريبية وهمية. لا تستخدم معلومات العملاء في بلاغات GitHub.</small>
-</main><script>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f4;color:#132f2d;font:16px/1.6 system-ui,Tahoma,Arial,sans-serif}main,header>div{width:min(1080px,94%);margin:auto}header{background:#082f2c;color:#fffbea;padding:16px 0}header b{font-size:22px;letter-spacing:-.6px}header i{color:#60ecc2}button,select,input,.file{font:inherit;color:inherit;background:white;border:1px solid #cfdcd7;border-radius:9px;padding:8px 13px;min-width:0;max-width:100%}button,.file{cursor:pointer;font-weight:600}button:hover,.file:hover,button:focus-visible,.file:focus-within{outline:2px solid #42b597}button:disabled{opacity:.5;cursor:default}header button{background:transparent;border-color:#67938a;font-size:14px}button.main,.file{background:#086653;color:white;border:0;padding:10px 19px}header>div,.bar,.buttons{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.bar,header>div{justify-content:space-between}main{padding:20px 0 36px}h1,h2,p{margin:0}h1{font-size:clamp(25px,4vw,36px);letter-spacing:-.03em}h2{font-size:20px}p,small,summary,label{color:#496560}summary{cursor:pointer;font-weight:600}section{background:white;border:1px solid #d8e2de;border-radius:17px;padding:21px;margin:15px 0}textarea{width:100%;border:1px solid #cddcd6;border-radius:9px;padding:10px;white-space:pre;background:#f9fbfa;font:14px/1.6 Consolas,monospace;resize:vertical;margin-top:12px}.file{position:relative}.file input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:10px;margin:10px 0}label{display:block;font-size:14px;font-weight:600}label input,label select{display:block;width:100%;margin-top:4px;font-size:15px;color:#122e28;font-weight:400}#map{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}details{margin:12px 0}#message{color:#932c15;font-weight:600;overflow-wrap:anywhere}#result{border-top:4px solid #208a71}.metric{background:#eff6f2;border-radius:9px;padding:12px;font-size:13px}.metric b{display:block;font:600 19px/1.6 system-ui;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.bad{color:#a72d1d}.warn{color:#855000}.ok{color:#087254}ul{padding:0;margin:8px 0;list-style:none}li{display:flex;gap:12px;align-items:baseline;border-bottom:1px solid #e3e9e6;padding:11px 0;overflow-wrap:anywhere;break-inside:avoid}li strong{min-width:6em;font-size:14px}li small{display:block}footer{font-size:13px;color:#45615c} #sheetRow{margin-top:12px}#brandNote{font-size:13px}#filter{font-size:14px}bdi{font-family:monospace}#printRows{display:none}[hidden]{display:none!important}
+@media(max-width:580px){body{font-size:15px}section{padding:13px}button,.file{font-size:14px;padding:8px}#brandNote{display:none}.buttons{gap:6px}li{gap:6px}li strong{min-width:5em}}
+@media print{body,section,header{background:white;color:black}main{width:100%;padding:0}button,select,#input,#intro,#resultsList,#pager,#brandNote,#message,.noPrint{display:none!important}#printRows{display:block}section{border:0;padding:0}.grid{grid-template-columns:repeat(3,1fr)}li{font-size:12px}#result{border-top:1px solid black}}
+</style></head><body>
+<header><div><b dir="ltr"><i>✓</i> Daftar Check <small style="color:#b9d8ce;font-size:12px">v0.2</small></b><span id="brandNote" data-t="محلي بالكامل · دون رفع ملفات|Offline · No file uploads"></span><button id="lang">English</button></div></header>
+<main>
+<div id="intro"><h1 data-t="مراجعة قيود اليومية|Journal review"></h1><p data-t="قد يتساوى إجمالي المدين والدائن وتبقى قيود غير متوازنة. جرّب مثال فرق الفلس.|The totals can match while individual entries are off. Try the one-fils example."></p></div>
+<section id="input"><div class="bar">
+<label class="file"><span data-t="فتح CSV أو Excel|Open CSV or XLSX"></span><input type="file" id="file" accept=".xlsx,.csv,.tsv,.txt"></label>
+<div class="buttons"><button id="offset" data-t="فرق فلس|One fils"></button><button id="dup" data-t="تكرار فاتورة|Repeated invoice"></button><button id="good" data-t="قيد سليم|Balanced"></button></div></div>
+<label id="sheetRow" hidden><span data-t="ورقة العمل|Worksheet"></span><select id="sheet"></select></label>
+<textarea id="csv" dir="ltr" spellcheck="false" autocomplete="off" rows="6" aria-label="CSV"></textarea>
+<small data-t="استخدم عملة واحدة. تقبل ملفات Excel من نوع XLSX بقيم ثابتة فقط. الحد 5 ميغابايت.|Use one currency. XLSX must contain values only. File limit 5 MiB."></small>
+<div class="grid">
+<label><span data-t="العملة|Currency"></span><select id="cur"><option>KWD</option><option>BHD</option><option>OMR</option><option>SAR</option><option>AED</option><option>QAR</option><option>USD</option><option>EUR</option><option>GBP</option><option>JPY</option><option value="" data-t="أخرى|Custom"></option></select></label>
+<label><span data-t="المنازل العشرية|Decimal places"></span><select id="scale"><option>0</option><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label>
+<label><span data-t="تنبيه لمبلغ يبدأ من|Flag amounts from"></span><input id="threshold" dir="ltr" placeholder="—" inputmode="decimal"></label>
+<label><span data-t="فاصل الأعمدة|Separator"></span><select id="sep"><option value="" data-t="تلقائي|Auto"></option><option value=",">CSV (,)</option><option value=";">CSV (&#59;)</option><option value="tab">TSV</option></select></label>
+</div>
+<details id="mapping"><summary data-t="مطابقة أعمدة ملفك وتجاهل الأعمدة الإضافية|Map your columns and ignore extra fields"></summary>
+<div id="map" class="grid"></div><small data-t="النجمة تعني حقلًا مطلوبًا. اختر عمود المورد مع الفاتورة إن وُجد لتفادي تداخل الأرقام.|Asterisks mark required fields. Map the vendor alongside invoice numbers when available."></small></details>
+<div class="bar"><button id="run" class="main" data-t="افحص القيود|Check journal"></button><button id="clear" data-t="مسح البيانات|Clear data"></button></div></section>
+<div id="message" role="alert"></div>
+<section id="result" hidden><div class="bar"><h2 id="headline" role="status"></h2><div class="buttons"><button id="pdf" data-t="طباعة / PDF|Print / PDF"></button><button id="json" data-t="تنزيل JSON|Download JSON"></button></div></div>
+<div id="metrics" class="grid"></div><div class="bar"><small id="rowsInfo"></small><select id="filter" aria-label="Filter"><option value="all" data-t="كل الملاحظات|All findings"></option><option value="issues" data-t="أخطاء|Errors"></option><option value="warnings" data-t="للمراجعة|Review"></option></select></div>
+<ul id="resultsList"></ul><ul id="printRows"></ul>
+<div id="pager" class="bar"><button id="prev" data-t="السابق|Previous"></button><span id="range"></span><button id="next" data-t="التالي|Next"></button></div>
+<small id="limit"></small></section>
+<footer data-t="تطابق المبالغ لا يثبت صحة العملية. راجع التحذيرات قبل اتخاذ أي إجراء. قد تتضمن التقارير أرقام قيود خاصة. لا تشاركها علنًا.|A balanced entry may still be incorrect. Review flags before taking action. Reports may include private entry IDs. Keep them confidential."></footer>
+</main>
+<script>
 'use strict';
 /** Strict CSV with quoted fields, escaped quotes, CRLF and embedded newlines. */
-function* rows(text) {
+function* rows(text, separator) {
   let line = 1, start = 1, row = [], cell = '', state = 'start';
   const fail = () => { throw new Error('Invalid CSV quoting at line ' + line); };
   for (let i = text.charCodeAt(0) === 0xfeff ? 1 : 0; i < text.length; i++) {
@@ -37,10 +51,11 @@ function* rows(text) {
         cell += c;
         if (c === '\n') line++;
       }
-    } else if (c === ',' || c === '\n') {
+    } else if (c === separator || c === '\n') {
+      if (row.length >= 256) throw new Error('Too many columns');
       row.push(cell.trim());
       if (c === '\n') {
-        if (row.length > 1 || row[0]) yield [start, row];
+        if (row.length > 1 || row[0] || state === 'closed') yield [start, row];
         start = ++line;
         row = [];
       }
@@ -57,16 +72,25 @@ function* rows(text) {
     }
   }
   if (state === 'quoted') fail();
-  if (cell.trim() || row.length) yield [start, [...row, cell.trim()]];
+  if (cell.trim() || row.length || state === 'closed') yield [start, [...row, cell.trim()]];
 }
 
-const headers = new Map([
-  ['entry','entry'],['رقم القيد','entry'],['account','account'],['الحساب','account'],
-  ['debit','debit'],['مدين','debit'],['credit','credit'],['دائن','credit']
-]);
+const aliases = {
+  entry: ['entry','journal','journal entry','journal id','entry id','entry no','voucher no','رقم القيد','القيد','رقم السند'],
+  account: ['account','account name','account code','ledger account','الحساب','اسم الحساب','رقم الحساب'],
+  debit: ['debit','dr','debit amount','مدين','المدين','مبلغ مدين'],
+  credit: ['credit','cr','credit amount','دائن','الدائن','مبلغ دائن'],
+  invoice: ['invoice','invoice no','invoice number','invoice id','رقم الفاتورة','فاتورة'],
+  party: ['party','vendor','supplier','customer','المورد','اسم المورد','العميل','الطرف'],
+  currency: ['currency','currency code','العملة','عملة']
+};
+const digits = s => s.replace(/[٠-٩۰-۹]/g, c => String(c.charCodeAt(0) & 15));
+const stripped = s => s.replace(/[\p{Cf}\u034f\uFE00-\uFE0F]/gu,'').trim();
+const key = s => digits(stripped(s)).normalize('NFC').replace(/\s+/g,' ').toLowerCase();
+
 function parseAmount(raw, scale) {
   if (!raw) return 0n;
-  const amount = raw.replace(/[٠-٩۰-۹]/g, c => String(c.charCodeAt(0) & 15)).replace(/٫/g,'.');
+  const amount = digits(raw).replace(/٫/g,'.');
   if (!/^[0-9]{1,30}(?:\.[0-9]+)?$/.test(amount)) return null;
   const [whole, fraction = ''] = amount.split('.');
   if (fraction.length > scale) return null;
@@ -77,93 +101,369 @@ function format(n, scale) {
   const s = String(n).padStart(scale + 1,'0');
   return s.slice(0,-scale) + '.' + s.slice(-scale);
 }
-
-/** Validate one single-currency journal. Invalid entries never receive a balance verdict. */
-function checkJournal(text, scale = 3) {
+function splitTable(text,delimiter) {
   if (typeof text !== 'string') throw new TypeError('Expected CSV text');
-  if (!Number.isInteger(scale) || scale < 0 || scale > 6) throw new Error('Scale must be 0 to 6');
-  const stream = rows(text);
-  const names = stream.next().value?.[1].map(x => headers.get(x.toLowerCase()));
-  if (!names || names.length !== 4 || names.includes(undefined) || new Set(names).size !== 4)
-    throw new Error('Expected four unique columns: entry,account,debit,credit');
-  const [id, account, debit, credit] = ['entry','account','debit','credit'].map(key => names.indexOf(key));
-  const entries = new Map(), issues = [];
-  let count = 0;
-  for (const [line, row] of stream) {
+  if (!delimiter) {
+    const first = text.trimStart().split(/[\r\n]/,1)[0];
+    delimiter = first.includes('\t') ? '\t' : first.includes(';') && !first.includes(',') ? ';' : ',';
+  }
+  if (![',',';','\t'].includes(delimiter)) throw new Error('Invalid delimiter');
+  const stream = rows(text,delimiter);
+  const names = stream.next().value?.[1];
+  if (!names || names.length<4 || names.length>256) throw new Error('Expected 4 to 256 columns');
+  const fields = names.map(s => key(s).replace(/[_-]/g,' ').replace(/\.$/,''));
+  const mapping = {};
+  for (const [k,labels] of Object.entries(aliases)) {
+    const indices = fields.flatMap((s,i)=>labels.includes(s)?[i]:[]);
+    mapping[k] = indices.length === 1 ? indices[0] : -1;
+  }
+  return {names, mapping, delimiter, stream};
+}
+
+/** Preview zero-based column indices. -1 means missing or ambiguous. */
+function inspectColumns(text,delimiter) {
+  const { names,mapping } = splitTable(text,delimiter);
+  return { names,mapping };
+}
+
+/** One currency per file. Hard errors and indicators for human review stay separate. */
+function checkJournal(text, scale=3, options={}) {
+  if (!Number.isInteger(scale)||scale<0||scale>6) throw new Error('Scale must be 0 to 6');
+  const {names,mapping,stream} = splitTable(text,options.delimiter);
+  const cols = {...mapping,...options.columns};
+  const used = new Set();
+  for (const field of Object.keys(aliases)) {
+    const index=cols[field];
+    if (index===-1 && ['invoice','party','currency'].includes(field)) continue;
+    if (!Number.isInteger(index)||index<0||index>=names.length||used.has(index))
+      throw new Error('Missing, ambiguous or reused column: '+field);
+    used.add(index);
+  }
+  const threshold=options.threshold ? parseAmount(String(options.threshold).trim(),scale) : 0n;
+  if (threshold===null) throw new Error('Invalid review threshold');
+  let currency=key(options.currency||'').toUpperCase();
+  if (currency && !/^[A-Z]{3}$/.test(currency)) throw new Error('Expected three-letter currency');
+  const entries=new Map(), issues=[], warnings=[], invoices=new Map(), signatures=new Map();
+  let count=0, debit=0n, credit=0n, validRows=0, lastId;
+  for (const [line,row] of stream) {
+    if (row.length!==names.length) throw new Error('Unexpected column count at line '+line);
     count++;
-    if (row.length !== 4) throw new Error('Expected 4 columns at line ' + line);
-    const entry = row[id];
-    if (!entry) {
-      issues.push({line, code:'missing_entry'});
+    const id=row[cols.entry], rawAccount=row[cols.account], account=key(rawAccount);
+    const entry=stripped(id);
+    if (!entry) {issues.push({line,code:'missing_entry'});continue;}
+    if (!entries.has(entry)) entries.set(entry,{balance:0n, invalid:false, first:line, items:[], accounts:new Map()});
+    const group=entries.get(entry);
+    if (lastId!==entry && group.first!==line) warnings.push({line,entry,code:'reopened_entry',relatedLine:group.first});
+    lastId=entry;
+    const d=parseAmount(row[cols.debit],scale), c=parseAmount(row[cols.credit],scale);
+    const code=!account?'missing_account':id!==entry||stripped(rawAccount)!==rawAccount?'hidden_character':
+      d===null||c===null?'invalid_amount':(d>0n)===(c>0n)?'one_positive_side_required':null;
+    if (code) {
+      group.invalid=true;
+      issues.push({line,entry,code});
       continue;
     }
-    if (!entries.has(entry)) entries.set(entry,{balance:0n, invalid:false, first:line});
-    const group = entries.get(entry);
-    const d = parseAmount(row[debit],scale), c = parseAmount(row[credit],scale);
-    const error = !row[account] ? 'missing_account' :
-      d === null || c === null ? 'invalid_amount' :
-      (d > 0n) === (c > 0n) ? 'one_positive_side_required' : null;
-    if (error) {
-      group.invalid = true;
-      issues.push({line,entry,code:error});
-    } else group.balance += d - c;
+    if (cols.currency!==-1) {
+      const value=key(row[cols.currency]).toUpperCase();
+      if (!/^[A-Z]{3}$/.test(value) || (currency && currency!==value))
+        throw new Error('Missing or mixed currency at line '+line);
+      currency=value;
+    }
+    validRows++;
+    group.balance+=d-c;
+    debit+=d; credit+=c;
+    const side=d>0n?1:2, sides=group.accounts.get(account)||0;
+    if (sides && !(sides & side)) warnings.push({line,entry,code:'both_sides',relatedLine:group.first});
+    group.accounts.set(account,sides|side);
+    if (threshold && d+c>=threshold) warnings.push({line,entry,code:'threshold',amount:format(d+c,scale)});
+    const invoice=key(row[cols.invoice]||''), party=key(row[cols.party]||'');
+    if (invoice) {
+      const ref=JSON.stringify([party,invoice]);
+      const prev=invoices.get(ref);
+      if (!prev) invoices.set(ref,{entry,line});
+      else if (prev.entry!==entry && prev.last!==entry) {
+        warnings.push({line,entry,code:'invoice_reused',relatedLine:prev.line,relatedEntry:prev.entry});
+        prev.last=entry;
+      }
+    }
+    group.items.push([JSON.stringify([account,String(d),String(c)]),line]);
   }
   if (!count) throw new Error('No journal rows');
-  for (const [entry, {balance,invalid,first}] of entries) {
-    if (invalid || !balance) continue;
-    issues.push({line:first,entry,code:'unbalanced',excess:balance>0n?'debit':'credit',
-      difference:format(balance>0n?balance:-balance,scale)});
+  const variants=new Map();
+  for (const [entry,g] of entries) {
+    const first=g.first, normalized=digits(entry);
+    if (variants.has(normalized)) warnings.push({line:first,entry,code:'id_variant',relatedLine:variants.get(normalized)});
+    else variants.set(normalized,first);
+    if (g.invalid) continue;
+    if (g.balance!==0n) {
+      issues.push({line:first,entry,code:'unbalanced',excess:g.balance>0n?'debit':'credit',
+        difference:format(g.balance>0n?g.balance:-g.balance,scale)});
+      continue;
+    }
+    const seen=new Map(), parts=[];
+    for (const [part,line] of g.items) {
+      if (seen.has(part)) warnings.push({line,entry,code:'repeated_line',relatedLine:seen.get(part)});
+      else seen.set(part,line);
+      parts.push(part);
+    }
+    const sig=JSON.stringify(parts.sort()), other=signatures.get(sig);
+    if (other) warnings.push({line:first,entry,code:'matching_entry',relatedLine:other.line,relatedEntry:other.entry});
+    else signatures.set(sig,{line:first,entry});
   }
-  return {ok:!issues.length, scale, rows:count, entries:entries.size, issues};
+  return {ok:issues.length===0,needsReview:!!warnings.length,scale,currency,rows:count,validRows,
+    entries:entries.size,debit:format(debit,scale),credit:format(credit,scale),issues,warnings};
 }
 
-const samples = ["entry,account,debit,credit\nJ01,Cash,20.001,\nJ01,Sales,,20.000\nJ02,Cash,30.000,\nJ02,Sales,,30.001\n","رقم القيد,الحساب,مدين,دائن\nق١,النقدية,١٢٫٣٤٥,\nق١,المبيعات,,١٢٫٣٤٥\n"];
-const byId = id => document.getElementById(id);
-const input = byId('csv'), scaleBox = byId('scale');
-const fileBox = document.querySelector('[type=file]');
-const labels = {missing_entry:'رقم القيد مفقود',missing_account:'الحساب مفقود',invalid_amount:'تنسيق المبلغ أو عدد المنازل غير صحيح',one_positive_side_required:'أدخل مبلغًا موجبًا في جانب واحد فقط'};
-function clearReport(t='اضغط على افحص القيود لعرض النتيجة') {
-  byId('title').className = '';
-  byId('title').textContent = t;
-  byId('stats').textContent = '';
-  byId('issues').replaceChildren();
-}
-function check() {
-  clearReport();
-  if (new Blob([input.value]).size > 2097152) return clearReport('حجم النص يتجاوز ٢ ميغابايت.');
-  try {
-    const r = checkJournal(input.value,Number(scaleBox.value));
-    byId('title').className = r.ok?'ok':'warn';
-    byId('title').textContent = r.ok?'كل القيود متوازنة حسابيًا':'توجد ملاحظات تحتاج مراجعة';
-    byId('stats').textContent = r.entries+' قيود • '+r.rows+' أسطر بيانات • '+r.issues.length+' ملاحظات'+(r.issues.length>100?' (تظهر أول ١٠٠ فقط)':'');
-    for (const i of r.issues.slice(0,100)) {
-      const li = document.createElement('li');
-      li.append('سطر '+i.line+' · ');
-      if (i.entry) { const tag=document.createElement('bdi');tag.textContent=i.entry;li.append(tag,' · '); }
-      li.append(i.code==='unbalanced'?(i.excess==='debit'?'زيادة المدين بمقدار ':'زيادة الدائن بمقدار ')+i.difference:labels[i.code]);
-      byId('issues').append(li);
+// Offline, values-only reader for small, unencrypted XLSX workbooks in modern browsers.
+// No formula evaluation, remote relationships, or ZIP extraction to disk.
+const limit=16*1024*1024;
+function requireValid(ok) { if(!ok) throw new Error('Unsupported or damaged XLSX. Export values as UTF-8 CSV.'); }
+function archive(buffer) {
+  const data=new DataView(buffer), bytes=new Uint8Array(buffer);
+  const u16=o=>data.getUint16(o,true),u32=o=>data.getUint32(o,true);
+  const decode=b=>new TextDecoder('utf-8',{fatal:true}).decode(b);
+  let end=bytes.length-22;
+  while(end>=Math.max(0,bytes.length-65557)&&u32(end)!==0x06054b50) end--;
+  requireValid(end>=0 && u32(end)===0x06054b50 && u16(end+10)<=1024);
+  const files=new Map();
+  let ptr=u32(end+16);
+  for(let i=0;i<u16(end+10);i++) {
+    requireValid(u32(ptr)===0x02014b50 && !(u16(ptr+8)&1));
+    const length=u16(ptr+28), name=decode(bytes.subarray(ptr+46,ptr+46+length));
+    requireValid(!files.has(name));
+    files.set(name,{offset:u32(ptr+42),method:u16(ptr+10),size:u32(ptr+24),packed:u32(ptr+20),crc:u32(ptr+16)});
+    ptr+=46+length+u16(ptr+30)+u16(ptr+32);
+  }
+  const table=Uint32Array.from({length:256},(_,i)=>{
+    for(let j=0;j<8;j++) i=(i>>>1)^((i&1)?0xedb88320:0);
+    return i;
+  });
+  async function xml(name) {
+    const f=files.get(name);
+    requireValid(f && f.size<=limit && [0,8].includes(f.method) && u32(f.offset)===0x04034b50);
+    const start=f.offset+30+u16(f.offset+26)+u16(f.offset+28);
+    requireValid(start+f.packed<=end);
+    let stream=new Blob([bytes.subarray(start,start+f.packed)]).stream();
+    if(f.method===8) stream=stream.pipeThrough(new DecompressionStream('deflate-raw'));
+    const reader=stream.getReader(), output=new Uint8Array(f.size);
+    let used=0;
+    while(true) {
+      const {value,done}=await reader.read();
+      if(done)break;
+      if(used+value.length>f.size){await reader.cancel();requireValid(false);}
+      output.set(value,used); used+=value.length;
     }
-  } catch(e) {
-    clearReport('تعذّر قراءة القيود. راجع عناوين الأعمدة والفواصل.');
-    byId('stats').textContent=e.message;
+    let crc=0xffffffff;
+    for(const byte of output) crc=table[(crc^byte)&255]^(crc>>>8);
+    requireValid(used===f.size && ((~crc)>>>0)===f.crc);
+    const xmlText=decode(output);
+    requireValid(!/<!DOCTYPE|<!ENTITY/i.test(xmlText));
+    const doc=new DOMParser().parseFromString(xmlText,'application/xml');
+    requireValid(!doc.querySelector('parsererror'));
+    return doc;
+  }
+  return {files,xml};
+}
+const nodes=(root,name)=>Array.from(root.getElementsByTagNameNS('*',name));
+const rich=root=>nodes(root,'t').map(x=>x.textContent).join('');
+const csvCell=s=>'"'+s.replaceAll('"','""')+'"';
+async function openWorkbook(buffer) {
+  const {files,xml}=archive(buffer);
+  const workbook=await xml('xl/workbook.xml'), rels=await xml('xl/_rels/workbook.xml.rels');
+  const links=nodes(rels,'Relationship');
+  const sheets=nodes(workbook,'sheet').map(s=>{
+    const id=s.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id')||s.getAttribute('r:id');
+    const rel=links.find(r=>r.getAttribute('Id')===id);
+    requireValid(rel && rel.getAttribute('TargetMode')!=='External');
+    const t=rel.getAttribute('Target'), path=t.startsWith('/')?t.slice(1):'xl/'+t;
+    requireValid(/^xl\/worksheets\/[a-z0-9_.-]+\.xml$/i.test(path));
+    return {name:s.getAttribute('name'),path};
+  });
+  requireValid(sheets.length);
+  const strings=files.has('xl/sharedStrings.xml')?nodes(await xml('xl/sharedStrings.xml'),'si').map(rich):[];
+  async function read(index) {
+    const doc=await xml(sheets[index].path);
+    if(nodes(doc,'f').length) throw new Error('Formula cells found. Paste values into a new workbook first.');
+    const output=[];
+    let width=0,previous=0,total=0;
+    for(const row of nodes(doc,'row')) {
+      const line=Number(row.getAttribute('r'));
+      requireValid(Number.isInteger(line)&&line>previous&&line<=100001);
+      previous=line;
+      const fields=[];
+      for(const c of nodes(row,'c')) {
+        const ref=/^([A-Z]{1,3})([0-9]+)$/.exec(c.getAttribute('r'));
+        requireValid(ref&&Number(ref[2])===line);
+        let col=0;
+        for(const ch of ref[1]) col=26*col+ch.charCodeAt(0)-64;
+        const type=c.getAttribute('t')||'n';
+        const v=nodes(c,'v')[0]?.textContent??'';
+        if(v===''&&type!=='inlineStr') continue;
+        requireValid(['n','s','inlineStr','str','b','d'].includes(type)&&col<=256&&fields[col-1]===undefined);
+        const value=type==='s'?strings[Number(v)]:type==='inlineStr'?rich(c):v;
+        requireValid(typeof value==='string');
+        if(!value)continue;
+        total+=value.length;
+        requireValid(total<=limit);
+        fields[col-1]=value;
+      }
+      if(!fields.length)continue;
+      if(!width)width=fields.length;
+      requireValid(fields.length<=width);
+      const encoded=Array.from({length:width},(_,i)=>csvCell(fields[i]||'')).join(',');
+      total+=encoded.length;
+      requireValid(total<=limit*2);
+      while(output.length<line-1) output.push('');
+      output.push(encoded);
+    }
+    return output.join('\n');
+  }
+  return {names:sheets.map(s=>s.name),read};
+}
+
+const samples=["entry,account,debit,credit\nJ01,Cash,20.001,\nJ01,Sales,,20.000\nJ02,Cash,30.000,\nJ02,Sales,,30.001\n","رقم القيد,الحساب,مدين,دائن\nق١,النقدية,١٢٫٣٤٥,\nق١,المبيعات,,١٢٫٣٤٥\n","رقم القيد,الحساب,مدين,دائن,رقم الفاتورة,المورد,العملة\nA01,مشتريات,١٢٫٣٤٥,,INV-17,متجر تجريبي,KWD\nA01,الصندوق,,١٢٫٣٤٥,INV-17,متجر تجريبي,KWD\nA02,الصندوق,,12.345,INV-17,متجر تجريبي,KWD\nA02,مشتريات,12.345,,INV-17,متجر تجريبي,KWD\nA03,البنك,1250,,,,KWD\nA03,البنك,,1250,,,KWD\n"];
+const $=id=>document.getElementById(id);
+let ar=true,report=null,page=0,book=null,revision=0,sourceSheet='';
+const t=s=>s.split('|')[ar?0:1];
+const labels={
+  entry:'رقم القيد *|Entry *',account:'الحساب *|Account *',debit:'مدين *|Debit *',credit:'دائن *|Credit *',
+  invoice:'رقم الفاتورة|Invoice',party:'المورد أو العميل|Party',currency:'العملة|Currency',
+  missing_entry:'رقم القيد مفقود|Missing entry ID',missing_account:'اسم الحساب فارغ أو مخفي|Missing or invisible account',
+  hidden_character:'محرف مخفي في الحساب أو رقم القيد|Invisible characters in entry or account',
+  invalid_amount:'صيغة مبلغ أو دقة عشرية غير صالحة|Invalid amount or precision',
+  one_positive_side_required:'أدخل قيمة موجبة في جانب واحد فقط|Exactly one side must be positive',
+  both_sides:'الحساب نفسه في طرفي القيد|Same account on both sides',
+  repeated_line:'سطر مطابق داخل القيد نفسه|Repeated posting in this entry',
+  matching_entry:'قيد آخر بنفس الحسابات والمبالغ|Another entry has matching postings',
+  invoice_reused:'رقم فاتورة وارد بأكثر من قيد لنفس الطرف أو دون تحديد طرف|Invoice reused for the same or unspecified party',
+  threshold:'المبلغ بلغ حد المراجعة|Amount meets the review threshold',
+  reopened_entry:'عاد رقم القيد بعد قيد آخر|Entry ID reappears after a different entry',
+  id_variant:'رقمان متشابهان بصيغ أرقام مختلفة|Same entry ID in different numeral systems'
+};
+const sep=()=>$('sep').value==='tab'?'\t':$('sep').value;
+const element=(name,text)=>{const el=document.createElement(name);el.textContent=text;return el};
+function reset(){report=null;$('result').hidden=true;$('message').textContent='';for(const id of ['resultsList','printRows','metrics','rowsInfo','headline'])$(id).replaceChildren()}
+function showError(e){
+  reset();const m=e.message||String(e);
+  const known=[
+    ['Formula','ملف Excel يحتوي صيغًا. الصق القيم فقط في ورقة جديدة.'],
+    ['Missing, ambiguous','راجع مطابقة الأعمدة المطلوبة، وتأكد من عدم اختيار عمود مرتين.'],
+    ['Missing or mixed','عملة مفقودة أو مختلفة. اختر العملة الصحيحة وافصل العملات.'],
+    ['Invalid review','اكتب حدًا موجبًا بدقة مناسبة ودون فاصل آلاف.'],
+    ['No journal','لا توجد قيود في الملف.'],['column','تأكد من فاصل الحقول وعدد الأعمدة.'],
+    ['Invalid CSV','راجع علامات الاقتباس في الملف.']];
+  $('message').textContent=ar?(known.find(([a])=>m.includes(a))?.[1]||'تعذّر فتح الملف. جرّب نسخة CSV بترميز UTF-8.')+' '+m:m;
+}
+function fillMapping(previous){
+  $('map').replaceChildren();
+  const text=$('csv').value;
+  if(!text)return;
+  const {names,mapping}=inspectColumns(text,sep());
+  for(const [k,n] of Object.entries(mapping)){
+    const label=element('label',t(labels[k])),select=document.createElement('select');
+    select.id='col-'+k;select.add(new Option(t('غير محدد|Unmapped'),'-1'));
+    names.forEach((s,i)=>select.add(new Option((i+1)+' · '+s.slice(0,65),i)));
+    select.value=previous?.[k]??n;
+    select.onchange=reset;label.append(select);$('map').append(label);
   }
 }
-let revision=0;
-function loadSample(n) { revision++; input.value=samples[n];scaleBox.value='3';check(); }
-byId('bad').onclick=()=>loadSample(0);
-byId('good').onclick=()=>loadSample(1);
-byId('run').onclick=check;
-byId('clear').onclick=()=>{revision++;input.value='';fileBox.value='';clearReport('تم مسح البيانات');};
-input.oninput=scaleBox.onchange=()=>{revision++;clearReport();};
-fileBox.onchange=async()=>{
-  const f=fileBox.files[0]; if(!f)return;
-  const version=++revision;
-  fileBox.value='';input.value='';clearReport('جارٍ فتح الملف');
-  if(f.size>2097152)return clearReport('الملف أكبر من ٢ ميغابايت.');
-  try {
-    const bytes=await f.arrayBuffer();if(version!==revision)return;
-    input.value=new TextDecoder('utf-8',{fatal:true}).decode(bytes);check();
-  }catch{if(version===revision)clearReport('تعذّرت قراءة الملف. استخدم UTF-8.');}
+const mapped=()=>Object.fromEntries(Object.keys(labels).filter(k=>$('col-'+k)).map(k=>[k,Number($('col-'+k).value)]));
+function inspect(){
+  reset();
+  if (!$('csv').value.trim()) { $('message').textContent=t('اختر ملفًا أو الصق بيانات أولًا|Choose a file or paste a journal first');return; }
+  try{
+    if(!$('map').children.length)fillMapping();
+    const columns=mapped();
+    report=checkJournal($('csv').value,Number($('scale').value),{columns,delimiter:sep(),currency:$('cur').value,threshold:$('threshold').value});
+    report.reviewThreshold=$('threshold').value||null;
+    report.columns=columns;report.sheet=sourceSheet||null;
+    page=0;$('filter').value='all';render();
+  }catch(e){showError(e);if(e.message.includes('column:'))$('mapping').open=true}
+}
+function item(x,bad){
+  const li=document.createElement('li'),title=element('strong',bad?t('خطأ|Error'):t('مراجعة|Review'));
+  title.className=bad?'bad':'warn';
+  const info=document.createElement('div');
+  const str=x.code==='unbalanced'?t(x.excess==='debit'?'زيادة المدين|Excess debit':'زيادة الدائن|Excess credit')+' '+x.difference:t(labels[x.code])+(x.amount?' '+x.amount:'');
+  const note=element('small',t('سطر |Line ')+x.line);
+  if(x.entry)note.append(' · ',element('bdi',x.entry));
+  if(x.relatedLine)note.append(t(' · راجع سطر | · See line ')+x.relatedLine);
+  if(x.relatedEntry)note.append(' · ',element('bdi',x.relatedEntry));
+  info.append(str,note);li.append(title,info);return li
+}
+function render(print=false){
+  if(!report)return;
+  const r=report; $('result').hidden=false;
+  $('headline').className=!r.ok?'bad':r.needsReview?'warn':'ok';
+  $('headline').textContent=!r.ok?t('أخطاء تحتاج تصحيحًا|Errors found'):r.needsReview?t('متوازن مع ملاحظات|Balanced with review flags'):t('متوازن حسابيًا|Journal balances');
+  $('metrics').replaceChildren();
+  for(const [label,v] of [['القيود|Entries',r.entries],['إجمالي المدين|Debits',r.debit],['إجمالي الدائن|Credits',r.credit],['الأخطاء|Errors',r.issues.length],['للمراجعة|Review',r.warnings.length]]){
+    const m=element('div',t(label));m.className='metric';const b=element('b',v);b.dir='ltr';m.append(b);$('metrics').append(m)
+  }
+  $('rowsInfo').textContent=[r.sheet,r.currency,t('المنازل العشرية |Decimals ')+r.scale,t('السطور المحتسبة |Rows included ')+r.validRows+' / '+r.rows,r.reviewThreshold?t('حد المراجعة |Threshold ')+r.reviewThreshold:''].filter(Boolean).join(' · ');
+  const source=print?'all':$('filter').value;
+  const errors=source==='warnings'?[]:r.issues,warnings=source==='issues'?[]:r.warnings;
+  const total=errors.length+warnings.length,start=print?0:page*25,end=Math.min(total,print?500:start+25);
+  const target=$(print?'printRows':'resultsList');target.replaceChildren();
+  for(let i=start;i<end;i++)target.append(item(i<errors.length?errors[i]:warnings[i-errors.length],i<errors.length));
+  if(print)return;
+  $('pager').hidden=total<=25;$('prev').disabled=!page;$('next').disabled=end>=total;
+  $('range').textContent=(start+1)+' – '+end+' / '+total;
+  $('limit').textContent=r.issues.length+r.warnings.length>500?t('تقتصر الطباعة على أول ٥٠٠ ملاحظة. نزّل JSON للنتيجة الكاملة.|Print includes the first 500 findings. Download JSON for the full report.'):'';
+}
+function translate(){
+  document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';
+  $('lang').textContent=ar?'English':'العربية';
+  document.querySelectorAll('[data-t]').forEach(x=>x.textContent=t(x.dataset.t));
+  if($('map').children.length)fillMapping(mapped());
+  render();
+}
+function detach(){
+  revision++;book=null;sourceSheet='';$('file').value='';$('sheet').replaceChildren();$('sheetRow').hidden=true;
+}
+function newText(text){
+  reset();$('csv').value=text;$('map').replaceChildren();$('mapping').open=false;
+  try{fillMapping()}catch(e){showError(e)}
+}
+function example(i){
+  detach();$('threshold').value='';$('cur').value='KWD';$('scale').value='3';$('sep').value='';newText(samples[i]);inspect();
+}
+$('offset').onclick=()=>example(0);$('good').onclick=()=>example(1);$('dup').onclick=()=>example(2);
+$('lang').onclick=()=>{ar=!ar;translate()};
+$('run').onclick=()=>{inspect();if(report)$('result').scrollIntoView({block:'nearest'})};
+$('clear').onclick=()=>{detach();$('sep').value='';newText('');$('threshold').value='';$('limit').textContent='';$('csv').focus()};
+$('cur').onchange=()=>{const c=$('cur').value;if(c)$('scale').value=['KWD','BHD','OMR'].includes(c)?3:c==='JPY'?0:2;reset()};
+$('scale').onchange=()=>{$('cur').value='';reset()};
+$('threshold').oninput=reset;
+$('csv').oninput=()=>{revision++;sourceSheet='';reset();$('map').replaceChildren();try{fillMapping()}catch{}};
+$('sep').onchange=()=>{reset();$('map').replaceChildren();try{fillMapping()}catch(e){showError(e)}};
+$('filter').onchange=()=>{page=0;render()};$('prev').onclick=()=>{page--;render()};$('next').onclick=()=>{page++;render()};
+window.onbeforeprint=()=>render(true);window.onafterprint=()=>$('printRows').replaceChildren();
+$('pdf').onclick=()=>{render(true);window.print()};
+$('json').onclick=()=>{
+  if(!report)return;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
+  a.download='daftar-report.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 };
-loadSample(0);
+async function loadSheet(){
+  const id=++revision;newText('');sourceSheet='';$('sep').value=',';
+  try{const index=Number($('sheet').value),text=await book.read(index);if(id!==revision)return;
+    sourceSheet=book.names[index];newText(text);
+  }catch(e){if(id===revision)showError(e)}
+}
+$('sheet').onchange=loadSheet;
+$('file').onchange=async()=>{
+  const file=$('file').files[0];if(!file)return;
+  detach();newText('');$('sep').value='';const id=revision;
+  if(file.size>5*1024*1024){$('message').textContent=t('الحد الأقصى ٥ ميغابايت|File exceeds 5 MiB');return}
+  try{
+    const bytes=await file.arrayBuffer();if(id!==revision)return;
+    if(/\.xlsx$/i.test(file.name)){
+      const b=await openWorkbook(bytes);if(id!==revision)return;
+      book=b;b.names.forEach((s,i)=>$('sheet').add(new Option(s,i)));
+      $('sheetRow').hidden=false;await loadSheet();
+    }else newText(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+  }catch(e){if(id===revision)showError(e)}
+};
+translate();example(0);
 </script></body></html>
