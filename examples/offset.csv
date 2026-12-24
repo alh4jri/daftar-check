@@ -1,0 +1,5 @@
+entry,account,debit,credit
+J01,Cash,20.001,
+J01,Sales,,20.000
+J02,Cash,30.000,
+J02,Sales,,30.001
